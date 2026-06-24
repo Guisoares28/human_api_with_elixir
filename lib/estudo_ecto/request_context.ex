@@ -15,6 +15,4 @@ defmodule EstudoEcto.RequestContext do
         :error
     end
   end
-
-
 end
