@@ -9,6 +9,7 @@ defmodule EstudoEcto.Application do
   def start(_type, _args) do
     children = [
       EstudoEcto.Humano.Repo,
+      EstudoEcto.Cache
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

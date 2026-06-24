@@ -7,6 +7,4 @@ defmodule EstudoEcto.Humano.Service do
     |>Schema.changeset(attrs)
     |>Repo.insert()
   end
-
-
 end

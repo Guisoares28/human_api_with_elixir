@@ -1,23 +1,27 @@
 defmodule EstudoEcto do
   alias EstudoEcto.Humano.Service
+  alias EstudoEcto.RequestContext
+  alias EstudoEcto.Cache
 
   def cadastrar_humano() do
     nome = IO.gets("Informe o nome: ")
-
     data_nascimento = IO.gets("Informe a data de nascimento (Ano-Mes-dia):  ")
 
-    data_map = %{"nome" => String.trim(nome), "data_nascimento" => String.trim(data_nascimento)}
+    {:ok, genero} = RequestContext.descobrir_genero(nome)
 
-    case Service.cadastrar_usuario(data_map) do
-      {:ok, _} -> IO.puts("Humano cadastrado com sucesso.")
+    Cache.cadastrar_nome_genero_ets(nome, genero)
 
-      {:error, _error} -> IO.puts("Erro ao cadastrar Humano")
+    humano = %{
+      "nome" => String.trim(nome),
+      "data_nascimento" => String.trim(data_nascimento),
+      "genero" => genero
+    }
 
+    case Service.cadastrar_usuario(humano) do
+      {:ok, humano} ->
+        IO.puts("Humano cadastrado com sucesso")
+        IO.inspect(humano)
     end
 
-
-
-
   end
-
 end
